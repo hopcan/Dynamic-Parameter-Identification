@@ -126,7 +126,15 @@ python src\collect_hardware_dynamic.py --model dm --split val --transport serial
 
 ### 步骤 3：动力学参数辨识与验证
 
-`--mode real` 下自动加载 `result/static_id/id_<model>/real/<model>_static_robust_wls.npz` 执行**两阶段无 CAD 物理可行性 SDP**（锁定静力学重力，仅辨识惯量 + 科氏力 + 非负摩擦，保证 $M_{\text{id}}(q)$ 100% 正定；也可通过 `--static-params` 指定自定义静力学文件）。
+> **前置准备（复制静力学辨识结果）**：
+> 运行实机辨识（`--mode real`）前，需先将**静力学参数辨识项目** `result/` 目录下的 `id_dm` 和 `id_rs` 文件夹复制到本项目的 **`result/static_id/`** 目录下，目录结构如下：
+> ```text
+> result/static_id/
+> ├── id_dm/real/dm_static_robust_wls.npz
+> └── id_rs/real/rs_static_robust_wls.npz
+> ```
+
+`--mode real` 下会自动加载 `result/static_id/id_<model>/real/<model>_static_robust_wls.npz` 执行**两阶段无 CAD 物理可行性 SDP**（锁定静力学重力，仅辨识惯量 + 科氏力 + 非负摩擦，保证 $M_{\text{id}}(q)$ 100% 正定；也可通过 `--static-params` 指定自定义静力学文件）。
 
 #### RS 示例
 ```powershell
@@ -155,6 +163,12 @@ python -u src\identify_dynamics.py --model dm --mode real --vel-mode diff --trim
 ---
 
 ### 步骤 4：实机重力补偿 / 零力拖动测试
+
+**重力参数来源与原因说明**：
+- 本测试默认加载步骤 3 生成的两阶段参数包 `result/ident_<model>_real/<model>_real_identified_params.npz`，其中的**重力补偿项直接使用内嵌的静力学参数辨识结果**（`static_idx_g`、`static_pi_g`、`static_offset`，源自 `result/static_id/id_<model>/real/<model>_static_robust_wls.npz`），而可选的库仑摩擦补偿项（`--fc-scale`）使用动力学阶段辨识的非负摩擦 `fc`。
+- **为什么重力补偿采用静力学辨识结果？**
+  1. **姿态覆盖更完整，无外推偏移**：动态激励轨迹受安全和力矩限制，往往难以完整覆盖深折叠、高举或夹爪竖直向上等边界姿态；若直接用动态轨迹联合辨识重力，外推到未覆盖姿态时易出现 `0.2~0.3 Nm` 偏差（导致机械臂向后仰）。静力学辨识在静止多姿态下采集，覆盖范围更全，重力模型全局更准确。
+  2. **无动态摩擦与惯性耦合干扰**：静力学采集几乎没有速度与加速度项，不会把动态摩擦、滤波相位误差或传感器零偏误吸收进重力项；锁定静力学重力后，动力学辨识阶段只需专注拟合“惯量 + 科氏力 + 摩擦”，两阶段解耦后重力悬停和动态前馈都更稳定。
 
 > 使用前请确认 `config/rebotRS_gravity.yaml` / `config/rebotDM_gravity.yaml` 中各关节均为 `MIT` 模式且 `kp: 0.0, kd: 0.0`（脚本会自动校验并在退出时平缓卸力，**按 `Ctrl+C` 前请先扶稳机械臂**）。
 

@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="ReBot_Arm_RS_sim">
+  <compiler angle="radian" meshdir="../meshes_rs" autolimits="true" />
+  <option timestep="0.002" integrator="implicitfast" />
+  <asset>
+    <mesh name="base_link" file="base_link.STL" />
+    <mesh name="cnc2" file="cnc2.STL" />
+    <mesh name="cnc3" file="cnc3.STL" />
+    <mesh name="cnc4" file="cnc4.STL" />
+    <mesh name="cnc5" file="cnc5.STL" />
+    <mesh name="cnc7" file="cnc7.STL" />
+    <mesh name="cnc_left" file="cnc_left.STL" />
+    <mesh name="cnc_right" file="cnc_right.STL" />
+    <mesh name="gripper_end" file="gripper_end.STL" />
+    <mesh name="gripper_left" file="gripper_left.STL" />
+    <mesh name="gripper_right" file="gripper_right.STL" />
+    <mesh name="link1" file="link1.STL" />
+    <mesh name="link2" file="link2.STL" />
+    <mesh name="link3" file="link3.STL" />
+    <mesh name="link4" file="link4.STL" />
+    <mesh name="link5" file="link5.STL" />
+    <mesh name="link6" file="link6.STL" />
+    <mesh name="motor_2_3" file="motor_2_3.STL" />
+    <mesh name="motor_4" file="motor_4.STL" />
+    <mesh name="motor_5" file="motor_5.STL" />
+    <mesh name="motor_6" file="motor_6.STL" />
+    <mesh name="motor_7" file="motor_7.STL" />
+    <mesh name="pla2_black" file="pla2_black.STL" />
+    <mesh name="pla2_green" file="pla2_green.STL" />
+    <mesh name="pla3_black_without_seeed_badge" file="pla3_black_without_seeed_badge.STL" />
+    <mesh name="pla3_green" file="pla3_green.STL" />
+    <mesh name="pla3_seeed_badge_with_counters" file="pla3_seeed_badge_with_counters.STL" />
+    <mesh name="pla3_seeed_wordmark_backing" file="pla3_seeed_wordmark_backing.STL" />
+    <mesh name="pla5_green" file="pla5_green.STL" />
+    <mesh name="pla7_green" file="pla7_green.STL" />
+    <mesh name="pla_left" file="pla_left.STL" />
+    <mesh name="pla_right" file="pla_right.STL" />
+  </asset>
+  <worldbody>
+    <light name="key" pos="0 -1 2" dir="0 0 -1" directional="true" />
+    <body name="base_link">
+      <inertial pos="2.11732048988e-06 -0.000120366885208 0.0243592189046" mass="1.1667" fullinertia="0.0029167493776 0.002034981871 0.0036333238551 -1.0535402317e-08 -1.1316437857e-07 3.1963830031e-06" />
+      <geom name="base_link_visual_0" type="mesh" mesh="base_link" pos="0 0 0" quat="1 0 0 0" rgba="0.752941176471 0.752941176471 0.752941176471 1" contype="0" conaffinity="0" group="0" />
+      <geom name="base_link_collision_0" type="mesh" mesh="base_link" pos="0 0 0" quat="1 0 0 0" contype="1" conaffinity="1" group="3" />
+      <body name="link1" pos="-0.00034283 -0.00098683 0.075" quat="1 0 0 0">
+        <joint name="joint1" type="hinge" axis="0 0 -1" limited="true" range="-2.8 2.8" />
+        <inertial pos="0.00815522973686 0.0012462456808 0.0330750219718" mass="0.443" fullinertia="0.00084813609286 0.00061454307187 0.00063022911078 -1.4064234956e-06 -0.00011373987557 -4.1927589506e-06" />
+        <geom name="link1_visual_0" type="mesh" mesh="link1" pos="0 0 0" quat="1 0 0 0" rgba="0.752941176471 0.752941176471 0.752941176471 1" contype="0" conaffinity="0" group="0" />
+        <geom name="link1_collision_0" type="mesh" mesh="link1" pos="0 0 0" quat="1 0 0 0" contype="1" conaffinity="1" group="3" />
+        <body name="link2" pos="0.020343 0.027237 0.07" quat="0.707105482511 -0.707108079859 0 0">
+          <joint name="joint2" type="hinge" axis="0 0 1" limited="true" range="0 3.14" />
+          <inertial pos="-0.11786548391 -0.00341458142638 -0.0271478520052" mass="2.0" fullinertia="0.0014281392598 0.014384089007 0.014224764366 -4.294110205e-06 8.9504014349e-06 7.2917424191e-06" />
+          <geom name="link2_visual_0" type="mesh" mesh="motor_2_3" pos="0 0 0" quat="1 0 0 0" rgba="0.752941176471 0.752941176471 0.752941176471 1" contype="0" conaffinity="0" group="0" />
+          <geom name="link2_visual_1" type="mesh" mesh="cnc2" pos="0 0 0" quat="1 0 0 0" rgba="0.752941176471 0.752941176471 0.752941176471 1" contype="0" conaffinity="0" group="0" />
+          <geom name="link2_visual_2" type="mesh" mesh="pla2_black" pos="0 0 0" quat="1 0 0 0" rgba="0.752941176471 0.752941176471 0.752941176471 1" contype="0" conaffinity="0" group="0" />
+          <geom name="link2_visual_3" type="mesh" mesh="pla2_green" pos="0 0 0" quat="1 0 0 0" rgba="0.752941176471 0.752941176471 0.752941176471 1" contype="0" conaffinity="0" group="0" />
+          <geom name="link2_collision_0" type="mesh" mesh="link2" pos="0 0 0" quat="1 0 0 0" contype="1" conaffinity="1" group="3" />
+          <body name="link3" pos="-0.236 0 0" quat="1 0 0 0">
+            <joint name="joint3" type="hinge" axis="0 0 -1" limited="true" range="0 3.14" />
+            <inertial pos="0.103451832994 -0.0664307460668 -0.0270970933659" mass="1.1" fullinertia="0.0014482173015 0.0074314287709 0.0074711347281 0.00078906184289 0.00013425127371 -1.2258332213e-05" />
+            <geom name="link3_visual_0" type="mesh" mesh="cnc3" pos="0 0 0" quat="1 0 0 0" rgba="0.752941176471 0.752941176471 0.752941176471 1" contype="0" conaffinity="0" group="0" />
+            <geom name="link3_visual_1" type="mesh" mesh="motor_4" pos="0 0 0" quat="1 0 0 0" rgba="0.752941176471 0.752941176471 0.752941176471 1" contype="0" conaffinity="0" group="0" />
+            <geom name="link3_visual_2" type="mesh" mesh="pla3_black_without_seeed_badge" pos="0 0 0" quat="1 0 0 0" rgba="0.752941176471 0.752941176471 0.752941176471 1" contype="0" conaffinity="0" group="0" />
+            <geom name="link3_visual_3" type="mesh" mesh="pla3_seeed_badge_with_counters" pos="0 0 0" quat="1 0 0 0" rgba="0.752941176471 0.752941176471 0.752941176471 1" contype="0" conaffinity="0" group="0" />
+            <geom name="link3_visual_4" type="mesh" mesh="pla3_seeed_wordmark_backing" pos="0 0 0" quat="1 0 0 0" rgba="0.752941176471 0.752941176471 0.752941176471 1" contype="0" conaffinity="0" group="0" />
+            <geom name="link3_visual_5" type="mesh" mesh="pla3_green" pos="0 0 0" quat="1 0 0 0" rgba="0.752941176471 0.752941176471 0.752941176471 1" contype="0" conaffinity="0" group="0" />
+            <geom name="link3_collision_0" type="mesh" mesh="link3" pos="0 0 0" quat="1 0 0 0" contype="1" conaffinity="1" group="3" />
+            <body name="link4" pos="0.228 -0.072746 0.0045" quat="1 0 0 0">
+              <joint name="joint4" type="hinge" axis="0 0 -1" limited="true" range="-1.57 1.57" />
+              <inertial pos="0.0476022253394 -0.0441566090977 -0.0313881931173" mass="0.67" fullinertia="0.0014433732703 0.0017314502031 0.0020799615495 0.00081932125338 -1.4624649946e-05 1.4390006622e-05" />
+              <geom name="link4_visual_0" type="mesh" mesh="motor_5" pos="0 0 0" quat="1 0 0 0" rgba="0.752941176471 0.752941176471 0.752941176471 1" contype="0" conaffinity="0" group="0" />
+              <geom name="link4_visual_1" type="mesh" mesh="cnc4" pos="0 0 0" quat="1 0 0 0" rgba="0.752941176471 0.752941176471 0.752941176471 1" contype="0" conaffinity="0" group="0" />
+              <geom name="link4_collision_0" type="mesh" mesh="link4" pos="0 0 0" quat="1 0 0 0" contype="1" conaffinity="1" group="3" />
+              <body name="link5" pos="0.087 -0.048 -0.03075" quat="0.707105482511 -0.707108079859 0 0">
+                <joint name="joint5" type="hinge" axis="0 0 -1" limited="true" range="-1.57 1.57" />
+                <inertial pos="-0.0114306165127 4.4370302592e-06 0.0480321146723" mass="0.5336" fullinertia="0.00051779842419 0.00061605520393 0.00039987421928 -8.5541475736e-08 0.00011188625044 -2.5954767389e-07" />
+                <geom name="link5_visual_0" type="mesh" mesh="motor_6" pos="0 0 0" quat="1 0 0 0" rgba="0.752941176471 0.752941176471 0.752941176471 1" contype="0" conaffinity="0" group="0" />
+                <geom name="link5_visual_1" type="mesh" mesh="cnc5" pos="0 0 0" quat="1 0 0 0" rgba="0.752941176471 0.752941176471 0.752941176471 1" contype="0" conaffinity="0" group="0" />
+                <geom name="link5_visual_2" type="mesh" mesh="pla5_green" pos="0 0 0" quat="1 0 0 0" rgba="0.752941176471 0.752941176471 0.752941176471 1" contype="0" conaffinity="0" group="0" />
+                <geom name="link5_collision_0" type="mesh" mesh="link5" pos="0 0 0" quat="1 0 0 0" contype="1" conaffinity="1" group="3" />
+                <body name="link6" pos="0.0365 0 0.048" quat="0.707105482511 0 0.707108079859 0">
+                  <joint name="joint6" type="hinge" axis="0 0 -1" limited="true" range="-1.57 1.57" />
+                  <inertial pos="2.17609546306e-05 -4.25806890449e-08 0.00434618282828" mass="0.0573" fullinertia="1.3816585042e-05 1.368543225e-05 2.66626432e-05 1.991367135e-10 3.6690820879e-09 2.1050511466e-11" />
+                  <geom name="link6_visual_0" type="mesh" mesh="link6" pos="0 0 0" quat="1 0 0 0" rgba="0.752941176471 0.752941176471 0.752941176471 1" contype="0" conaffinity="0" group="0" />
+                  <geom name="link6_collision_0" type="mesh" mesh="link6" pos="0 0 0" quat="1 0 0 0" contype="1" conaffinity="1" group="3" />
+                  <body name="end_link" pos="0 0 0.16621" quat="-2.59734346696e-06 0.707105482506 2.59735300756e-06 0.707108079855">
+                    <inertial pos="-0.103395275955 0.000100877056216 -4.33574121428e-06" mass="0.676" fullinertia="0.00101853896115 0.000869578843674 0.0015336439644 1.54321790656e-06 -3.18978754071e-08 3.17557263537e-06" />
+                    <geom name="end_link_visual_0" type="mesh" mesh="pla7_green" pos="0 0 0" quat="1 0 0 0" rgba="0.752941176471 0.752941176471 0.752941176471 1" contype="0" conaffinity="0" group="0" />
+                    <geom name="end_link_visual_1" type="mesh" mesh="cnc7" pos="0 0 0" quat="1 0 0 0" rgba="0.752941176471 0.752941176471 0.752941176471 1" contype="0" conaffinity="0" group="0" />
+                    <geom name="end_link_visual_2" type="mesh" mesh="motor_7" pos="0 0 0" quat="1 0 0 0" rgba="0.752941176471 0.752941176471 0.752941176471 1" contype="0" conaffinity="0" group="0" />
+                    <geom name="end_link_visual_3" type="mesh" mesh="pla_left" pos="-0.041939 -7.3385e-05 0" quat="0.499998163397 0.499999999997 -0.499999999997 0.500001836603" rgba="0.752941176471 0.752941176471 0.752941176471 1" contype="0" conaffinity="0" group="0" />
+                    <geom name="end_link_visual_4" type="mesh" mesh="cnc_left" pos="-0.041939 -7.3385e-05 0" quat="0.499998163397 0.499999999997 -0.499999999997 0.500001836603" rgba="0.752941176471 0.752941176471 0.752941176471 1" contype="0" conaffinity="0" group="0" />
+                    <geom name="end_link_visual_5" type="mesh" mesh="pla_right" pos="-0.041939 7.3385e-05 0" quat="0.499998163397 -0.499999999997 -0.499999999997 -0.500001836603" rgba="0.752941176471 0.752941176471 0.752941176471 1" contype="0" conaffinity="0" group="0" />
+                    <geom name="end_link_visual_6" type="mesh" mesh="cnc_right" pos="-0.041939 7.3385e-05 0" quat="0.499998163397 -0.499999999997 -0.499999999997 -0.500001836603" rgba="0.752941176471 0.752941176471 0.752941176471 1" contype="0" conaffinity="0" group="0" />
+                    <geom name="end_link_collision_0" type="mesh" mesh="gripper_end" pos="0 0 0" quat="1 0 0 0" contype="1" conaffinity="1" group="3" />
+                    <geom name="end_link_collision_1" type="mesh" mesh="gripper_left" pos="-0.041939 -7.3385e-05 0" quat="0.499998163397 0.499999999997 -0.499999999997 0.500001836603" contype="1" conaffinity="1" group="3" />
+                    <geom name="end_link_collision_2" type="mesh" mesh="gripper_right" pos="-0.041939 7.3385e-05 0" quat="0.499998163397 -0.499999999997 -0.499999999997 -0.500001836603" contype="1" conaffinity="1" group="3" />
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="motor_joint1" joint="joint1" gear="1" ctrllimited="true" ctrlrange="-36 36" forcelimited="true" forcerange="-36 36" />
+    <motor name="motor_joint2" joint="joint2" gear="1" ctrllimited="true" ctrlrange="-36 36" forcelimited="true" forcerange="-36 36" />
+    <motor name="motor_joint3" joint="joint3" gear="1" ctrllimited="true" ctrlrange="-36 36" forcelimited="true" forcerange="-36 36" />
+    <motor name="motor_joint4" joint="joint4" gear="1" ctrllimited="true" ctrlrange="-14 14" forcelimited="true" forcerange="-14 14" />
+    <motor name="motor_joint5" joint="joint5" gear="1" ctrllimited="true" ctrlrange="-14 14" forcelimited="true" forcerange="-14 14" />
+    <motor name="motor_joint6" joint="joint6" gear="1" ctrllimited="true" ctrlrange="-14 14" forcelimited="true" forcerange="-14 14" />
+  </actuator>
+</mujoco>
