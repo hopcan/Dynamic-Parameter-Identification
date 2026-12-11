@@ -21,6 +21,9 @@
    - **黎曼测地线规划**：基于辨识质量矩阵 $M_{\text{id}}(q)$ 最小化路径动能并自动避开奇异点；
    - **笛卡尔直线模式（MoveL）**：$C^2$ 平滑梯形匀速曲线（中间 80% 严格匀速）+ 热启动自适应阻尼 IK（直线精度 `< 0.1 mm`）；
    - **实机安全保护**：Windows 亚毫秒精准 100 Hz 定时、超速/不可达/穿奇异区自动安全拦截、实时打印跟踪 RMSE 与实测 Z 范围。
+6. **辨识结果导出物理可实现的 URDF（`src/export_identified_urdf.py`）**
+   - 联合匹配静力学重力与动力学惯量/科氏力辨识结果，在伪惯量正定锥 $J_i \succeq 10^{-4} I_4$ 上重构物理合法的连杆 `<inertial>`，并写入关节 `<dynamics damping friction/>`；
+   - 不可观测/未辨识参数（如 `base_link`、`link1` 质量与全部视觉/碰撞网格、关节限位）自动保留原 URDF 数值，导出后自动通过 Pinocchio 重新加载完成闭环校验。
 
 ---
 
@@ -50,6 +53,7 @@ Dynamic Parameter Identification/
     ├── gravity_compensation_test.py# 步骤 4：实机重力补偿 / 零力拖动测试
     ├── geodesic_planner.py         # 测地线 & MoveL 直线规划核心模块
     ├── interactive_geodesic_control.py # 步骤 5：100 Hz 交互式键盘轨迹控制
+    ├── export_identified_urdf.py   # 步骤 6：根据辨识结果导出物理可实现的 URDF
     └── rebotArm_handle.py          # DM / RS 底层电机通信封装
 ```
 
@@ -267,6 +271,34 @@ python src\geodesic_planner.py --model rs --target "0.5,1.0,1.0,0.3,0.3,0.5" --d
 # DM 离线测地线规划
 python src\geodesic_planner.py --model dm --target "0.5,-1.0,-1.0,0.3,-0.3,0.5" --duration 3.0
 ```
+
+---
+
+### 步骤 6：根据辨识结果导出 URDF 文件
+
+将两阶段辨识结果（静力学重力 + 动力学惯量/科氏力 + 关节摩擦）回写为标准 URDF 文件，可直接导入 Pinocchio、MuJoCo、ROS/Gazebo 等仿真与控制框架。
+- **未辨识/不可观测参数自动保留原 URDF 值**（如 `base_link`、全部 `<visual>` / `<collision>` 网格、关节限位及不可观测惯性子空间）；
+- 固定末端连杆 `end_link` 的等效惯性已合并进 `link6`，脚本会自动移除 `end_link` 的重复 `<inertial>`（保留其外观与坐标系）防止质量重复计入；
+- 导出完成后自动使用 Pinocchio 重新加载新 URDF，核验重力误差、动态力矩误差及 $M(q)$ 正定性。
+
+#### RS 示例
+```powershell
+# 默认读取 result/ident_rs_real/rs_real_identified_params.npz，输出到原 URDF 同目录
+python src\export_identified_urdf.py --model rs
+
+# 可选：自定义输入参数包与输出路径（加 --no-friction-tag 可保留原关节 <dynamics> 标签）
+python src\export_identified_urdf.py --model rs --params result\ident_rs_real\rs_real_identified_params.npz --out result\ident_rs_real\ReBot_Arm_RS_identified.urdf
+```
+
+#### DM 示例
+```powershell
+# 默认读取 result/ident_dm_real/dm_real_identified_params.npz，输出到原 URDF 同目录
+python src\export_identified_urdf.py --model dm
+```
+
+默认输出路径：
+- RS：`reBot-B601-RS_fixend/urdf/ReBot_Arm_RS_identified.urdf`
+- DM：`reBot-B601_DM_fixend/urdf/reBot-DevArm_identified.urdf`
 
 ---
 
