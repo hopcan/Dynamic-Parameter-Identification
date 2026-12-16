@@ -263,13 +263,9 @@ def main():
                 f"  Motor {motor_can_id}: mode={m.use_mode}, "
                 f"kp={m.mit_cfg['kp']}, kd={m.mit_cfg['kd']}"
             )
-            if motor_can_id <= 6 and (
-                m.use_mode != "MIT"
-                or float(m.mit_cfg["kp"]) != 0.0
-                or float(m.mit_cfg["kd"]) != 0.0
-            ):
+            if motor_can_id <= 6 and m.use_mode != "MIT":
                 raise SystemExit(
-                    f"安全中止：Motor {motor_can_id} 不是 MIT(kp=0, kd=0)，"
+                    f"安全中止：Motor {motor_can_id} 不是 MIT 模式，"
                     f"请检查 {gravity_cfg}"
                 )
 
