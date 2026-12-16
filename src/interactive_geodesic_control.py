@@ -463,7 +463,33 @@ def main():
         def _run_hw(traj, ff_flag):
             return _run_trajectory_on_handle(handle, traj, ff_flag)
 
-        interactive_loop(_get_hw_q, _run_hw)
+        try:
+            interactive_loop(_get_hw_q, _run_hw)
+        finally:
+            cur_q = _get_hw_q()
+            if float(np.linalg.norm(cur_q)) > 0.03:
+                print("\n[退出] 正在按 home 轨迹平滑回零（约 3.5s）...")
+                try:
+                    home_traj = plan_geodesic_trajectory(
+                        target_pose=np.zeros(6, dtype=np.float64),
+                        duration=3.5,
+                        model=args.model,
+                        start_q=cur_q,
+                        dt=args.dt,
+                        pose_type="joint",
+                        n_knots=args.knots,
+                        fric_scale=fric_scale,
+                        fric_v0=args.fric_v0,
+                        dyn_model=dyn_model,
+                    )
+                    _run_trajectory_on_handle(handle, home_traj, use_ff)
+                except Exception as exc:
+                    print(f"[警告] 平滑回零失败: {exc}")
+            # 已平滑回零，直接失能并跳过 disconnect() 里急促的 return_zero_position()
+            try:
+                handle.ctrl.disable_all()
+            finally:
+                handle.is_connected = False
 
 
 if __name__ == "__main__":

@@ -323,17 +323,51 @@ def main():
                     time.sleep(sleep_dt)
 
         except KeyboardInterrupt:
-            print("\n[退出] 收到 Ctrl+C，正在平缓卸力（请扶稳机械臂）...")
-            for step in range(20, -1, -1):
-                q_now = np.array(
-                    [handle.motors[i + 1].state.pos for i in range(6)], dtype=np.float64
-                )
-                handle.move_to_joint_positions(
-                    positions=[*q_now, 0.0],
-                    velocity=[0.0] * 7,
-                    torque=[*(tau_last * (step / 20.0)), 0.0],
-                )
-                time.sleep(0.02)
+            print("\n[退出] 收到 Ctrl+C，正在平滑回零（约 3.5s，类似 home）...")
+            q_start = np.array(
+                [handle.motors[i + 1].state.pos for i in range(6)], dtype=np.float64
+            )
+            if float(np.linalg.norm(q_start)) > 0.03:
+                # 临时提高到柔和安全的 MIT 刚度以平稳拖回 0 位（避免 kp=0/2 拖不动，也避免硬跳）
+                home_kp = [15.0, 20.0, 20.0, 10.0, 8.0, 5.0]
+                home_kd = [2.0, 2.0, 2.0, 1.0, 0.8, 0.5]
+                for i in range(6):
+                    m = handle.motors[i + 1]
+                    if float(m.mit_cfg["kp"]) < home_kp[i]:
+                        m.mit_cfg["kp"] = home_kp[i]
+                        m.mit_cfg["kd"] = home_kd[i]
+                home_dur = 3.5
+                home_dt = 0.01
+                n_steps = int(round(home_dur / home_dt))
+                t_home0 = time.perf_counter()
+                for k in range(n_steps + 1):
+                    target_t = t_home0 + k * home_dt
+                    remain = target_t - time.perf_counter()
+                    if remain > 0.002:
+                        time.sleep(remain - 0.002)
+                    while time.perf_counter() < target_t:
+                        pass
+                    tau_n = k / float(n_steps)
+                    s = 10.0 * tau_n ** 3 - 15.0 * tau_n ** 4 + 6.0 * tau_n ** 5
+                    sd = (30.0 * tau_n ** 2 - 60.0 * tau_n ** 3 + 30.0 * tau_n ** 4) / home_dur
+                    q_des = (1.0 - s) * q_start
+                    qd_des = -sd * q_start
+                    tau_g = grav_model.compute_ff_torque(
+                        q_des, qd_des,
+                        scale=args.scale, fc_scale=0.0,
+                        fc_v0=args.fc_v0, use_bias=use_bias, soft_kd=0.0,
+                    )
+                    tau_cmd = np.clip(tau_g, -tau_limit, tau_limit)
+                    handle.move_to_joint_positions(
+                        positions=[*q_des, 0.0],
+                        velocity=[*qd_des, 0.0],
+                        torque=[*tau_cmd, 0.0],
+                    )
+            # 已平滑回到 0 位，直接失能并跳过 disconnect() 里急促的 return_zero_position()
+            try:
+                handle.ctrl.disable_all()
+            finally:
+                handle.is_connected = False
         print("finish")
 
 
